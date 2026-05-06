@@ -1,0 +1,128 @@
+.user-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.add-user-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #1f2c6c;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.add-user-btn:hover {
+    background-color: #151d48;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-form input[type="text"] {
+    padding: 10px 12px;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    width: 250px;
+    font-family: "Lexend", sans-serif;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.search-form input[type="text"]:focus {
+    outline: none;
+    border-color: #1f2c6c;
+}
+
+.search-form button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #1f2c6c;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: "Lexend", sans-serif;
+    transition: background-color 0.3s;
+}
+
+.search-form button:hover {
+    background-color: #151d48;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.user-table th {
+    background-color: #e0e7ff;
+    border: none;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #1f2c6c;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.user-table td {
+    border-bottom: 1px solid #e6e6e6;
+    padding: 15px;
+    text-align: left;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.user-table tr:last-child td {
+    border-bottom: none;
+}
+
+.user-table tbody tr:hover {
+    background-color: #f8f9ff;
+}
+
+.actions a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: #1f2c6c;
+    font-weight: 600;
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+.actions a:hover {
+    color: #151d48;
+}
+
+.actions a.delete {
+    color: #dc3545;
+}
+
+.actions a.delete:hover {
+    color: #bb2d3b;
+}
+
+.user-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.user-table tbody tr td:first-child {
+    font-weight: 600;
+    color: #1f2c6c;
+}

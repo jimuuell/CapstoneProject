@@ -1,0 +1,202 @@
+/* small adjustments for appointments list layout */
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.appointment-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 15px;
+  border: 1px solid #eee;
+  background: #fff;
+  align-items: center;
+}
+.appointment-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex: 1;
+}
+.appt-meta {
+  font-size: 13px;
+  color: #666;
+}
+.appt-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-primary {
+  background: #1e2a78;
+  color: #fff;
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid #1e2a78;
+  color: #1e2a78;
+}
+.empty-state {
+  color: #666;
+  padding: 18px;
+  background: #fbfbfb;
+  border-radius: 10px;
+  text-align: center;
+}
+/* modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.modal.open {
+  display: flex;
+}
+.modal-box {
+  background: #fff;
+  padding: 20px 20px 20px 40px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 520px;
+  max-height: 80vh;
+  overflow: auto;
+}
+.modal-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #36448fff;
+  font-size: 22px;
+  position: relative;
+}
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  position: absolute;
+  right: 0;
+}
+.label {
+  font-weight: 700;
+  color: #333;
+  margin-right: 8px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.sched-appointment {
+  background: #36448fff;
+  display: block;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent;
+}
+.btn-cancel-request {
+  width: 70px;
+}
+
+.ask-join-countdown {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a5700;
+  background: #fff7e6;
+  border: 1px solid #ffd999;
+  border-radius: 999px;
+  padding: 6px 10px;
+  line-height: 1.2;
+}
+
+textarea.feedback {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: inherit;
+}
+/* Message box (used by JS showMessage) */
+#messages {
+  margin-bottom: 12px;
+}
+#messages .msg {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px rgba(16, 24, 64, 0.06);
+  font-weight: 600;
+}
+#messages .msg.success {
+  background: #e6f7ec;
+  color: #0f5132;
+  border: 1px solid rgba(27, 122, 58, 0.12);
+}
+#messages .msg.error {
+  background: #fff1f0;
+  color: #7a1414;
+  border: 1px solid rgba(166, 27, 27, 0.12);
+}
+/* small animation */
+#messages .msg {
+  transform-origin: top;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+#messages .msg.enter {
+  transform: translateY(-6px);
+  opacity: 0;
+}
+#messages .msg.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+/* Consultant avatar in appointment cards */
+.consultant-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid #e6e6e6;
+}
+/* Consultant profile in detail modal */
+.consultant-profile-modal {
+  width: 80px;
+  height: 80px;
+  min-width: 80px;
+  min-height: 80px;
+  max-width: 80px;
+  max-height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 3px solid #e6e6e6;
+  margin-right: 12px;
+  display: block;
+  background-color: #f0f0f0;
+}

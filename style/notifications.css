@@ -1,0 +1,188 @@
+/* Styles for notification bell, dropdown and toast */
+.notif-container {
+  position: relative;
+  display: inline-block;
+}
+.notif-bell {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  font-size: 18px;
+  padding: 6px;
+}
+.notif-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(30%, -30%);
+  background: #e53935;
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.notif-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 320px;
+  max-width: 360px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(12, 18, 40, 0.12);
+  z-index: 9999;
+  overflow: hidden;
+}
+.notif-dropdown.open {
+  display: block;
+}
+.notif-card {
+  width: 100%;
+  display: block;
+}
+.notif-header {
+  padding: 12px 16px 6px 16px;
+}
+.notif-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #2b2b2b;
+}
+.notif-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 6px 12px 10px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.notif-tab {
+  background: transparent;
+  border: none;
+  padding: 6px 8px;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.notif-tab.active {
+  color: #222;
+  border-bottom-color: #2b6cdf;
+  font-weight: 600;
+}
+.notif-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+.notif-dropdown .notif-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+.notif-dropdown .notif-item.empty {
+  text-align: center;
+  color: #666;
+}
+.notif-dropdown .notif-item.unread,
+.notif-dropdown .notif-item.new-highlight {
+  background: #f6fbff;
+}
+.notif-item .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex: 0 0 10px;
+}
+.notif-item .notif-body {
+  flex: 1 1 auto;
+}
+.notif-dropdown .title {
+  font-size: 14px;
+  color: #222;
+}
+.notif-dropdown .meta {
+  font-size: 13px;
+  color: #444;
+  margin-top: 6px;
+}
+.notif-dropdown .expand-hint {
+  font-size: 12px;
+  color: #666;
+  margin-top: 6px;
+  font-style: italic;
+}
+.notif-dropdown .reject-reason {
+  display: none;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #2b2b2b;
+  background: #f5f7fb;
+  border-radius: 6px;
+  padding: 8px;
+}
+.notif-dropdown .notif-item.expanded .reject-reason {
+  display: block;
+}
+.notif-dropdown .notif-item.expanded .expand-hint {
+  display: none;
+}
+.notif-dropdown .time {
+  font-size: 11px;
+  color: #888;
+  margin-top: 8px;
+}
+
+.dot.blue {
+  background: #2b6cdf;
+}
+.dot.green {
+  background: #2aa749;
+}
+.dot.red {
+  background: #e53935;
+}
+
+/* toast */
+.notif-toast {
+  width: 300px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(12, 18, 40, 0.14);
+  padding: 10px 12px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: all 0.18s ease;
+  z-index: 20000;
+}
+.notif-toast.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* small responsiveness */
+@media (max-width: 600px) {
+  /* On small screens the dropdown should span the phone width.
+     Use fixed positioning so it's not constrained by the small
+     inline .notif-container parent (which is positioned relative).
+  */
+  .notif-dropdown {
+    position: fixed;
+    top: 72px; /* below the fixed header (adjust if your header height differs) */
+    left: 8px;
+    right: 8px;
+    min-width: 0;
+    max-width: none;
+    width: calc(100% - 16px);
+    box-sizing: border-box;
+  }
+  .notif-toast {
+    left: 8px !important;
+    right: 8px !important;
+    width: calc(100% - 16px);
+  }
+}

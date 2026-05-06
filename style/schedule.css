@@ -1,0 +1,930 @@
+body {
+  padding-top: 80px;
+  padding-bottom: 170px;
+  overflow-x: hidden;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
+    url("../assets/background-landing.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  opacity: 0.95;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.logo h1 {
+  margin-top: 8px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 8px 0 18px 10px;
+  color: #1f2c6c;
+}
+
+h3 {
+  padding-bottom: 8px;
+}
+
+.sidebar-profile {
+  padding: 15px 5px;
+}
+
+.schedules-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.schedules-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.schedules-table th,
+.schedules-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  vertical-align: middle;
+}
+.schedules-table th {
+  background: #f6f8ff;
+  color: #2d336b;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 15px;
+}
+.action-small {
+  padding: 6px 10px;
+  font-size: 13px;
+  height: auto;
+  min-width: 0;
+}
+.muted {
+  color: #666;
+  font-size: 0.95rem;
+}
+.no-schedules {
+  padding: 18px;
+  background: #fbfbfb;
+  border-radius: 8px;
+  text-align: center;
+  color: #666;
+}
+/* modal small form */
+.modal-form .field {
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.modal-form input[type="text"],
+.modal-form input[type="date"],
+.modal-form input[type="time"],
+.modal-form select,
+.modal-form input[type="number"] {
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.slot-row {
+  margin-bottom: 8px;
+}
+
+.slot-overlap-alert {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.slot-row.slot-conflict {
+  background: rgba(248, 215, 218, 0.35);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.slot-conflict-input {
+  border-color: #b30000 !important;
+  box-shadow: 0 0 0 1px rgba(179, 0, 0, 0.2);
+}
+
+.icon-bell {
+  height: 20px;
+  display: block;
+}
+
+.time-item {
+  margin-bottom: 6px;
+}
+
+.actions-row {
+  position: relative; /* allow absolute-positioning of arrow */
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 48px; /* reserve space for arrow (adjust if arrow width changes) */
+  flex-wrap: wrap;
+}
+
+/* ensure Edit + Delete stay grouped and adjacent */
+.actions-row {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 48px; /* reserve space for arrow */
+}
+
+/* group for edit/delete so they remain together */
+.actions-row .action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 0 0 auto; /* don't stretch; keep buttons together */
+}
+
+/* normalize button sizing inside group */
+.actions-row .action-buttons .btn,
+.actions-row .action-buttons .action-small,
+.actions-row .action-buttons form > .btn {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.btn-delete {
+  background: #fff;
+  color: #c0392b;
+  border-color: rgba(192, 57, 43, 0.12);
+  margin-left: 4px;
+}
+
+/* slot row layout */
+.slot-row .row-inner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.slot-row .row-inner > label {
+  flex: 1 1 150px;
+  width: auto;
+  margin: 0;
+}
+
+.slot-row .row-inner .flex-1,
+.slot-row .row-inner .width-120,
+.slot-row .row-inner .width-160 {
+  flex: 1 1 150px;
+  width: auto;
+}
+
+.slot-row .row-inner input:not([type="hidden"]),
+.slot-row .row-inner select {
+  min-height: 38px;
+}
+
+/* small helpers for widths used in the form */
+.flex-1 {
+  flex: 1;
+}
+.width-120 {
+  width: 120px;
+}
+.width-160 {
+  width: 160px;
+}
+
+/* remove slot button */
+.remove-slot {
+  height: 36px;
+  margin-left: 6px;
+}
+
+/* per-slot select styling */
+.slot-mode {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* add-slot button */
+.add-slot-btn {
+  padding: 8px 10px;
+}
+
+/* modal footer actions */
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+#modalCancel,
+#modalSave {
+  font-size: 16px;
+  padding: 12px 17px;
+}
+
+/* ensure remove button hidden when only one slot */
+.slot-row .remove-slot[aria-hidden="true"] {
+  display: none;
+}
+
+/* Styling for readonly/existing time slots */
+.slot-row.slot-readonly input,
+.slot-row.slot-readonly select {
+  background-color: #f0f0f0;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.slot-row.slot-readonly input:readonly,
+.slot-row.slot-readonly select:disabled {
+  opacity: 0.7;
+  border-color: #ccc;
+}
+
+@media (max-width: 720px) {
+  .slot-row .row-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .width-120,
+  .width-160 {
+    width: 100%;
+  }
+}
+
+.slot-location-wrap {
+  display: block;
+}
+
+.slot-link-wrap {
+  display: none;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(2px);
+  z-index: 2000;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.modal.open {
+  display: flex;
+}
+.modal-box {
+  background: #fff;
+  border-radius: 8px;
+  max-width: 980px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+/* Request Schedule Cancellation modal styling */
+#requestCancellationModal .modal-box {
+  min-height: 455px;
+  width: 445px;
+  padding-left: 43px;
+  text-align: center;
+}
+
+#requestCancellationModal .modal-content {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+
+#requestCancellationModal .modal-content p {
+  margin-bottom: 16px;
+  color: #444;
+}
+
+#requestCancellationModal .form-group {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+#requestCancellationModal label {
+  display: block;
+  font-weight: 600;
+  color: #2d336b;
+  margin-bottom: 6px;
+}
+
+#requestCancellationModal input[type="text"],
+#requestCancellationModal textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 15px;
+  border: 1px solid #d7dbe7;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  background: #fff;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+#requestCancellationModal input[type="text"]:focus,
+#requestCancellationModal textarea:focus {
+  border-color: #1f2c6c;
+  box-shadow: 0 0 0 3px rgba(31, 44, 108, 0.12);
+}
+
+#requestCancellationModal textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+#requestCancellationModal .modal-actions {
+  justify-content: center;
+  width: 100%;
+  margin-top: 16px;
+}
+
+#requestCancellationModal .modal-actions .btn {
+  padding: 13px 14px;
+  font-size: 15px;
+  border-radius: 10px;
+}
+
+#requestCancelGoBack {
+  margin-right: 38px;
+}
+
+#infoModal .modal-actions .btn {
+  padding: 13px 19px;
+  font-size: 15px;
+  border-radius: 10px;
+}
+#infoModalRequest {
+  transition: all 0.2s ease;
+}
+#infoModalRequest:hover {
+  color: white;
+  background-color: #1f2c6c;
+}
+
+/* ensure slot location/link default behavior */
+.slot-location-wrap {
+  display: block;
+}
+.slot-link-wrap {
+  display: none;
+}
+
+/* slot location wrap */
+.slot-location-wrap {
+  display: block;
+}
+/* slot link wrap */
+.slot-link-wrap {
+  display: none;
+}
+/* when slot-mode = online JS will toggle display */
+
+/* confirmation modal (centered card) */
+.confirm-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 3000;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.confirm-modal.open {
+  display: flex;
+}
+.confirm-box {
+  background: #fff;
+  border-radius: 8px;
+  width: 420px;
+  max-width: calc(100% - 40px);
+  padding: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+.confirm-box p {
+  margin: 6px 0 16px;
+  font-size: 15px;
+  color: #222;
+}
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.confirm-yes,
+.confirm-no {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  min-width: 96px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.confirm-yes {
+  background: #1f2c6c;
+  color: #fff;
+  border-color: rgba(11, 116, 222, 0.12);
+}
+.confirm-no {
+  background: #fff;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+/* collapsed / expandable slots */
+.slots-collapsed,
+.slots-collapsed-info {
+  display: block;
+}
+.slots-summary,
+.slots-summary-info {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.slots-toggle {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #1f2c6c;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 2px 6px;
+  font-size: 0.95rem;
+}
+.slots-expanded,
+.slots-expanded-info {
+  margin-top: 8px;
+  border-left: 2px solid #f0f0f0;
+  padding-left: 10px;
+  transition:
+    max-height 0.18s ease,
+    opacity 0.18s ease;
+  overflow: hidden;
+}
+.slots-expanded[hidden],
+.slots-expanded-info[hidden] {
+  max-height: 0;
+  opacity: 0;
+}
+.slots-expanded:not([hidden]),
+.slots-expanded-info:not([hidden]) {
+  max-height: 800px; /* large enough for many items */
+  opacity: 1;
+}
+
+/* ensure actions area reserves space for possible arrow and keep buttons aligned */
+.actions-row {
+  position: relative; /* allow absolute-positioning of arrow */
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 48px; /* reserve space for arrow (adjust if arrow width changes) */
+  flex-wrap: wrap;
+}
+
+/* row toggle: use Unicode chevron via ::before */
+.row-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+  color: #1f2c6c;
+}
+
+/* Unicode icon (chevron) — change codepoint to use a different glyph if desired.
+   Examples: "\25B6" ►, "\276F" ❯, "\276E" ❮, "\25BE" ▾ */
+.row-toggle::before {
+  content: "\276F"; /* ❯ */
+  font-size: 14px;
+  line-height: 1;
+  display: inline-block;
+  transition:
+    transform 0.18s ease,
+    color 0.18s ease;
+}
+
+/* rotate visually when expanded (or swap content if you prefer) */
+.row-toggle[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+  color: #1f2c6c;
+}
+
+/* remove previously added pseudo spacer if present */
+.actions-row::after {
+  display: none;
+}
+
+/* responsive tweak */
+@media (max-width: 560px) {
+  .actions-row {
+    padding-right: 44px;
+  }
+  .row-toggle {
+    right: 6px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.sidebar-schedule-btn {
+  padding: 15px;
+  margin-top: 20px;
+}
+
+/* Make the Date column bold, and ensure times are not bold */
+.schedules-table th:first-child,
+.schedules-table td:first-child {
+  font-weight: 700;
+}
+
+/* Disable strong inside time items so times are normal weight */
+.schedules-table td .time-item strong,
+.schedules-table td .slots-summary strong,
+.schedules-table td .slots-expanded .time-item strong {
+  font-weight: 400; /* normal */
+}
+
+/* --- Tab Navigation for Schedules --- */
+.schedule-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid #e0e0e0;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #666;
+  border-bottom: 3px solid transparent;
+  transform: translateY(2px);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.tab-btn:hover {
+  color: #1f2c6c;
+}
+
+.tab-btn.active {
+  color: #1f2c6c;
+  border-bottom-color: #1f2c6c;
+}
+
+/* --- Tab Panels --- */
+.tab-panel {
+  display: none; /* Hide panels by default */
+}
+
+.tab-panel.active {
+  display: block; /* Show active panel */
+  animation: fadeIn 0.5s;
+}
+
+/* Status indicators for history table */
+.status-inactive {
+  color: #888;
+  font-style: italic;
+}
+.status-active {
+  color: #28a745;
+  font-weight: bold;
+}
+
+/* --- Table Controls (Search and Sort) --- */
+.table-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 10px;
+  background-color: #f9faff;
+  border-radius: 8px;
+  border: 1px solid #eef2ff;
+}
+
+.table-search {
+  flex-grow: 1;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.table-search:focus {
+  outline: none;
+  border-color: #1f2c6c;
+  box-shadow: 0 0 0 3px rgba(31, 44, 108, 0.1);
+}
+
+.table-sort {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Responsive adjustments for controls */
+@media (max-width: 900px) {
+  .table-controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .schedules-table {
+    width: 80vw;
+  }
+}
+
+/* Hide table header on slightly larger mobile/tablet breakpoint too */
+@media (max-width: 900px) {
+  .schedules-table thead {
+    display: none;
+  }
+}
+
+/* Mobile-friendly table: convert rows into stacked cards and label fields
+   This keeps the desktop table intact and avoids HTML changes. On small
+   screens each <tr> becomes a card; column labels are provided via
+   nth-child() pseudo-elements. If your table has more/fewer columns, the
+   nth-child rules are harmless (they simply won't match). */
+@media (max-width: 720px) {
+  .schedules-table {
+    border: 0;
+    width: 100%;
+  }
+  .schedules-table thead {
+    display: none; /* hide header row on mobile */
+  }
+  .schedules-table tbody,
+  .schedules-table tr,
+  .schedules-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .schedules-table tbody tr {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(16, 24, 64, 0.04);
+  }
+
+  .schedules-table td {
+    padding: 6px 0;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+  }
+
+  .schedules-table td:nth-child(6) {
+    display: none;
+  }
+
+  /* Make action buttons full-width and aligned to the right inside the card */
+  .schedules-table td .action-buttons,
+  .schedules-table td .btn {
+    display: inline-flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  /* Tweak table-controls sizing on small screens */
+  .table-controls {
+    padding: 8px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Cancel button styling */
+.btn-cancel {
+  background-color: #ffff;
+  border-color: #ac4751;
+  color: #ac4751;
+}
+
+.btn-cancel:hover {
+  background-color: #c82333;
+  border-color: #bd2130;
+  color: #fff;
+}
+
+/* Cancellation Reason Modal Styles */
+#cancellationReasonModal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+#cancellationReasonModal.open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#cancellationReasonModal .modal-box {
+  background-color: white;
+  padding: 25px 20px 20px 45px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+}
+
+#cancellationReasonModal .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 15px;
+}
+
+#cancellationReasonModal .modal-header strong {
+  font-size: 1.3rem;
+  color: #1f2c6c;
+}
+
+#cancellationReasonModal .modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#cancellationReasonModal .modal-close:hover {
+  color: #333;
+}
+
+#cancellationReasonModal .modal-content {
+  margin: 0 0 16px 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#cancellationReasonModal .modal-content p {
+  color: #555;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+#cancellationReasonModal .modal-content label {
+  display: block;
+  margin-bottom: 10px;
+  color: #333;
+  font-weight: 500;
+  text-align: center;
+  width: 100%;
+}
+
+#cancellationReasonModal .modal-content select {
+  width: 100%;
+  max-width: 360px;
+  padding: 10px;
+  border: 1px solid #cdd4e0;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background-color: white;
+  color: #333;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: none;
+  outline: none;
+  display: block;
+  margin: 8px auto 0 auto;
+}
+
+#cancellationReasonModal .modal-content select:hover {
+  border-color: #1e2a78;
+}
+
+#cancellationReasonModal .modal-content select:focus {
+  outline: none;
+  border-color: #1e2a78;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+#cancellationReasonModal .modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+#cancellationReasonModal .modal-actions button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+#cancellationReasonModal .modal-actions .btn-outline {
+  background-color: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+#cancellationReasonModal .modal-actions .btn-outline:hover {
+  background-color: #eee;
+}
+
+#cancellationReasonModal .modal-actions .btn-primary {
+  background-color: #1e2a78;
+  color: white;
+}
+
+#cancellationReasonModal .modal-actions .btn-primary:hover {
+  background-color: #1e2a78;
+}

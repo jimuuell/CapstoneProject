@@ -1,0 +1,490 @@
+body {
+  background: #fff;
+  color: #333;
+  margin: 0;
+  padding: 40px;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1 {
+  color: #1e2a78;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 1.2rem;
+  color: #333;
+  margin: 0 0 16px 0;
+}
+
+/* Header / generic */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+a {
+  color: inherit;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1;
+  box-sizing: border-box;
+  text-decoration: none;
+  border: none;
+}
+
+.btn-primary {
+  background: #1e2a78;
+  color: #fff;
+  padding: 10px 14px;
+}
+
+.btn-primary:hover {
+  background: #3341a4;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #1e2a78;
+  border: 1px solid rgba(30, 42, 120, 0.14);
+  padding: 8px 12px;
+}
+
+/* Utility / legacy schedule button (kept for compatibility) */
+
+/* Layout: settings (left tabs / right content) */
+.settings-container {
+  display: flex;
+  gap: 24px;
+  padding: 24px 0;
+  box-sizing: border-box;
+}
+
+.settings-sidebar {
+  width: 260px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  padding: 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.settings-content {
+  flex: 1;
+  min-height: 420px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  padding: 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  position: relative;
+}
+
+/* Sidebar profile & CTA */
+.sidebar-profile {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.sidebar-pic {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+.sidebar-profile h3 {
+  margin: 6px 0 4px;
+  font-size: 1rem;
+}
+
+.sidebar-profile p {
+  margin: 6px 0 12px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.sidebar-schedule-btn {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  background: #1e2a78;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* Sidebar nav */
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.settings-nav-item {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.settings-nav-item.active {
+  background: rgba(30, 42, 120, 0.06);
+  border-color: rgba(30, 42, 120, 0.08);
+}
+
+/* Panels */
+.settings-panel {
+  display: none;
+}
+
+.settings-panel.active {
+  display: block;
+}
+
+/* Panel header */
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel-header h2 {
+  margin: 0;
+}
+
+/* Appointments list */
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.appointment-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 15px;
+  border: 1px solid #eee;
+  background: #fff;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.appointment-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.appointment-info > div {
+  min-width: 0;
+}
+
+.appt-meta {
+  font-size: 13px;
+  color: #666;
+  white-space: normal;
+}
+
+.appt-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Action buttons inside cards */
+.appointment-card .btn {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  min-width: 84px;
+}
+
+.appointment-card .btn-outline {
+  background: transparent;
+  color: #1e2a78;
+  border: 1px solid rgba(30, 42, 120, 0.14);
+}
+
+.appointment-card .btn-primary {
+  background: #1e2a78;
+  color: #fff;
+  border: 1px solid rgba(30, 42, 120, 0.12);
+}
+
+/* Empty state */
+.empty-state {
+  color: #666;
+  padding: 18px;
+  background: #fbfbfb;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* Modals */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 720px;
+  max-height: 80vh;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Message box (used by JS) */
+#messages .msg {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+#messages .msg.success {
+  background: #e6f7ec;
+  color: #1b7a3a;
+  border: 1px solid rgba(27, 122, 58, 0.08);
+}
+
+#messages .msg.error {
+  background: #fff1f0;
+  color: #a61b1b;
+  border: 1px solid rgba(166, 27, 27, 0.08);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .settings-container {
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .settings-sidebar {
+    width: 100%;
+  }
+
+  .settings-content {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px;
+  }
+
+  .appointment-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .appointment-card .btn {
+    width: auto;
+    min-width: 0;
+    height: 40px;
+    padding: 0 14px;
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .sidebar-schedule-btn {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+}
+
+/* Deprecated / unused selectors removed for clarity */
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.appointment-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 15px;
+  border: 1px solid #eee;
+  background: #fff;
+  align-items: center;
+}
+.appointment-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex: 1;
+}
+.appt-meta {
+  font-size: 13px;
+  color: #666;
+}
+.appt-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-primary {
+  background: #1e2a78;
+  color: #fff;
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid #1e2a78;
+  color: #1e2a78;
+}
+.empty-state {
+  color: #666;
+  padding: 18px;
+  background: #fbfbfb;
+  border-radius: 8px;
+  text-align: center;
+}
+/* modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.modal.open {
+  display: flex;
+}
+.modal-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 720px;
+  max-height: 80vh;
+  overflow: auto;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+.label {
+  font-weight: 700;
+  color: #333;
+  margin-right: 8px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.sched-appointment {
+  background: #36448fff;
+  display: block;
+  padding: 14px 18px;
+  text-decoration: none;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent;
+}
+textarea.feedback {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: inherit;
+}

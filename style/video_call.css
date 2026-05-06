@@ -1,0 +1,399 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #1f2c6c;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+}
+
+.panel {
+  background: #ffffff;
+  border-left: 1px solid #e5e8f0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 24px;
+  font-family: "Lexend", Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel-title-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.meta-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e8ebf4;
+  border-radius: 10px;
+  background: #fafbff;
+}
+
+.meta-row span {
+  color: #5f6690;
+  font-size: 13px;
+}
+
+.meta-row strong {
+  font-size: 14px;
+  text-align: right;
+}
+
+.audio-card {
+  border: 1px solid #dbe2ff;
+  border-radius: 12px;
+  padding: 12px;
+  background: #f8f9ff;
+}
+
+.join-requests-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 14, 33, 0.45);
+}
+
+.join-requests-modal {
+  width: min(520px, 100%);
+  max-height: min(70vh, 620px);
+  overflow: auto;
+  background: #ffffff;
+  border: 1px solid #ffe0b8;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 14px 40px rgba(31, 44, 108, 0.28);
+}
+
+.join-requests-modal h2 {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  color: #1f2c6c;
+}
+
+.join-requests-subtitle {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: #6c4b18;
+  line-height: 1.4;
+}
+
+.join-requests-list {
+  display: grid;
+  gap: 10px;
+}
+
+.join-request-item {
+  border: 1px solid #ffdba8;
+  border-radius: 10px;
+  background: #fffaf2;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.join-request-item p {
+  margin: 0;
+  font-size: 14px;
+  color: #5f3e09;
+  line-height: 1.35;
+}
+
+.btn-admit-join {
+  justify-self: end;
+  min-width: 120px;
+  padding: 12px 16px;
+  font-size: 15px;
+}
+
+.audio-card h2 {
+  margin: 0 0 6px 0;
+  font-size: 17px;
+}
+
+.audio-card p {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: #47508a;
+}
+
+.recording-notice-card {
+  border: 1px solid #ffcdd2;
+  border-radius: 12px;
+  padding: 12px;
+  background: #ffebee;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+  0%,
+  100% {
+    border-color: #ffcdd2;
+  }
+  50% {
+    border-color: #ef5350;
+  }
+}
+
+.recording-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ef5350;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse-icon 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-icon {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.recording-text {
+  flex: 1;
+}
+
+.recording-text strong {
+  display: block;
+  font-size: 15px;
+  color: #c62828;
+  margin-bottom: 4px;
+}
+
+.recording-text p {
+  margin: 0;
+  font-size: 13px;
+  color: #d32f2f;
+  line-height: 1.4;
+}
+
+.audio-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.audio-actions button,
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.audio-actions button:disabled,
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #dbe2ff;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: #f5f7ff;
+  color: #2c3978;
+}
+
+.status-idle {
+  background: #f5f7ff;
+  border-color: #dbe2ff;
+  color: #2c3978;
+}
+
+.status-recording {
+  position: relative;
+  padding-left: 30px;
+  background: #ffebee;
+  border-color: #ffcdd2;
+  color: #b71c1c;
+}
+
+.status-recording::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e53935;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.55);
+  animation: recording-dot-pulse 1.2s ease-out infinite;
+}
+
+@keyframes recording-dot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(229, 57, 53, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 57, 53, 0);
+  }
+}
+
+.status-processing {
+  background: #fff8e1;
+  border-color: #ffe0b2;
+  color: #8a4b00;
+}
+
+.status-ready {
+  background: #e8f5e9;
+  border-color: #c8e6c9;
+  color: #1b5e20;
+}
+
+.status-error {
+  background: #ffebee;
+  border-color: #ef9a9a;
+  color: #c62828;
+}
+
+#localAudioPreview {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.footer-actions {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+}
+
+.btn.secondary {
+  border: 1px solid #d3d8e8;
+  background: #ffffff;
+  color: #1f2c6c;
+}
+
+.btn.primary,
+.audio-actions button {
+  background: #1f2c6c;
+  color: #ffffff;
+}
+
+.call-area {
+  padding: 12px;
+}
+
+.jitsi-container {
+  width: 100%;
+  height: calc(100vh - 24px);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #d8deee;
+  background: #000;
+}
+
+.consultant-end-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(10, 14, 33, 0.39);
+}
+
+.consultant-end-card {
+  position: relative;
+  width: min(420px, 100%);
+  background: #ffffff;
+  border: 1px solid #dbe2ff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(31, 44, 108, 0.18);
+}
+
+.consultant-end-card h2 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  color: #1f2c6c;
+}
+
+.consultant-end-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #47508a;
+  line-height: 1.4;
+}
+
+.consultant-end-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 980px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    border-right: 0;
+    border-bottom: 1px solid #e5e8f0;
+  }
+
+  .jitsi-container {
+    height: 70vh;
+  }
+}

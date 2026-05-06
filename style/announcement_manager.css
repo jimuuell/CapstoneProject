@@ -1,0 +1,336 @@
+.manager {
+  max-width: 1000px;
+  margin: 28px auto;
+  padding: 0 18px;
+}
+.flash {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.04);
+}
+.flash .flash-content {
+  flex: 1;
+}
+.flash-success {
+  border-left: 4px solid #10b981;
+  background: #f0fdf4;
+  color: #064e3b;
+}
+.flash-error {
+  border-left: 4px solid #ef4444;
+  background: #fff7f6;
+  color: #7f1d1d;
+}
+.flash-close {
+  background: transparent;
+  border: 0;
+  font-size: 16px;
+  line-height: 1;
+  padding: 6px;
+  cursor: pointer;
+  color: inherit;
+}
+.flash.hide {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  pointer-events: none;
+}
+
+.manager {
+  font-size: 18px;
+}
+.two-col {
+  display: flex;
+  gap: 20px;
+}
+.col-left {
+  flex: 1 1 420px;
+}
+.col-right {
+  flex: 1 1 560px;
+}
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.list-item {
+  border-bottom: 1px solid #f0f0f2;
+  padding: 12px 0;
+}
+.meta {
+  color: #666;
+  font-size: 13px;
+}
+
+/* Ensure list-item styles apply even when there's no .list wrapper */
+.panel .list-item,
+.panel .list .list-item {
+  border: 1px solid #e6e6e6;
+  padding: 16px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.panel .list-item .list-main,
+.panel .list .list-item .list-main {
+  flex: 1 1 auto;
+  padding-right: 16px;
+}
+.panel .list-item .list-actions,
+.panel .list .list-item .list-actions {
+  flex: 0 0 auto;
+  position: relative;
+}
+
+/* Typography balance inside list items */
+.panel .list-item .list-main strong,
+.panel .list .list-item .list-main strong {
+  font-size: 18px;
+  line-height: 1.2;
+  display: block;
+  margin-bottom: 6px;
+}
+.panel .list-item .list-main .meta,
+.panel .list .list-item .list-main .meta {
+  font-size: 13px;
+  color: #666;
+}
+.panel .list-item .list-main div:nth-child(3),
+.panel .list .list-item .list-main div:nth-child(3) {
+  font-size: 15px;
+  color: #222;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+
+.panel .list-item .more-btn,
+.panel .list .list-item .more-btn {
+  background: transparent;
+  border: 0;
+  font-size: 15px;
+  line-height: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  height: 36px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.panel .list-item .more-menu,
+.panel .list .list-item .more-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 44px;
+  background: #fff;
+  border: 1px solid #e6e6ea;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+  min-width: 200px;
+  padding: 6px;
+  z-index: 50;
+}
+.panel .list-item .more-menu[aria-hidden="false"],
+.panel .list .list-item .more-menu[aria-hidden="false"] {
+  display: block;
+}
+.panel .list-item .more-menu .menu-item,
+.panel .list .list-item .more-menu .menu-item {
+  display: block;
+  padding: 10px 12px;
+  color: #333;
+  text-decoration: none;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+.panel .list-item .more-menu .menu-item:not(:first-child) {
+  border-top: 1px solid #f3f4f6;
+}
+.panel .list-item .more-menu .menu-item:hover,
+.panel .list .list-item .more-menu .menu-item:hover {
+  background: #f8fafc;
+}
+.panel .list-item .more-menu form,
+.panel .list .list-item .more-menu form {
+  margin: 0;
+}
+.panel .list-item .more-menu form .menu-item,
+.panel .list .list-item .more-menu form .menu-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+.panel .list-item .more-menu .btn-danger,
+.panel .list .list-item .more-menu .btn-danger {
+  color: #b33;
+}
+.panel .list-item .more-menu .btn-primary,
+.panel .list .list-item .more-menu .btn-primary {
+  color: #0b76d1;
+}
+.btn-danger {
+  background: #ef4444;
+  color: #fff;
+}
+.btn-primary {
+  background: #1f2c6c;
+  color: #fff;
+}
+.btn-muted {
+  background: #f3f4f6;
+  color: #222;
+}
+
+/* Layout */
+.manager {
+  max-width: 1000px;
+  margin: 28px auto;
+  padding: 0 18px;
+}
+.two-col {
+  display: flex;
+  gap: 20px;
+}
+.col-left {
+  flex: 0 0 260px;
+}
+.col-right {
+  flex: 1 1 680px;
+}
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.list-item {
+  border-bottom: 1px solid #f0f0f2;
+  padding: 12px 0;
+}
+.meta {
+  color: #666;
+  font-size: 13px;
+}
+.actions {
+  margin-top: 8px;
+}
+
+/* Form elements */
+label {
+  display: block;
+  color: #333;
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 17px;
+}
+input[type="text"],
+input[type="date"],
+textarea,
+select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e6e6ea;
+  background: #f3f4f6;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #2d336b;
+  cursor: pointer;
+}
+
+/* Tabs (vertical) */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tab-item {
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e6e6ea;
+  cursor: pointer;
+  font-weight: 800;
+  color: #1f2c6c;
+  font-size: 16px;
+}
+.tab-item.active {
+  background: #2d336b;
+  color: #fff;
+  border-color: #2d336b;
+}
+
+.panel {
+}
+
+/* Space under panel/card titles to separate the H3 from content */
+.panel h3,
+.card h3 {
+  margin: 3px 0 30px 0;
+}
+
+/* Small utilities */
+.btn {
+  padding: 14px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 15px;
+}
+.btn-primary {
+  background: #2d336b;
+  color: #fff;
+  font-weight: 700;
+}
+.btn-danger {
+  background: #ef4444;
+  color: #fff;
+}
+.btn-muted {
+  background: #fff;
+  border: 1px solid #e6e6ea;
+  color: #1f2c6c;
+}
+
+/* Header */
+.manager h2 {
+  color: #2d336b;
+  margin-bottom: 12px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .two-col {
+    flex-direction: column;
+  }
+  .col-left {
+    flex: 1 1 auto;
+  }
+}
