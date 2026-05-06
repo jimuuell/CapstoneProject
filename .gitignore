@@ -1,0 +1,31 @@
+# Dependencies
+vendor/
+node_modules/
+
+# Environment & Sensitive Files
+.env
+.env.local
+.env.*.local
+
+# Uploads (user files)
+uploads/*
+!uploads/.gitkeep
+
+# System Files
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.sln
+
+# Other
+composer.lock
+package-lock.json
+.htaccess.bak
